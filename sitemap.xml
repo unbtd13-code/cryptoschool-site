@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://cryptoschool.store/</loc>
+    <lastmod>2026-10-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cryptoschool.store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cryptoschool.store/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://cryptoschool.store/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://cryptoschool.store/?lang=kk"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://cryptoschool.store/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cryptoschool.store/"/>
+  </url>
+  <url>
+    <loc>https://cryptoschool.store/?lang=en</loc>
+    <lastmod>2026-10-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cryptoschool.store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cryptoschool.store/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://cryptoschool.store/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://cryptoschool.store/?lang=kk"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://cryptoschool.store/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cryptoschool.store/"/>
+  </url>
+  <url>
+    <loc>https://cryptoschool.store/?lang=uk</loc>
+    <lastmod>2026-10-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cryptoschool.store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cryptoschool.store/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://cryptoschool.store/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://cryptoschool.store/?lang=kk"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://cryptoschool.store/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cryptoschool.store/"/>
+  </url>
+  <url>
+    <loc>https://cryptoschool.store/?lang=kk</loc>
+    <lastmod>2026-10-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cryptoschool.store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cryptoschool.store/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://cryptoschool.store/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://cryptoschool.store/?lang=kk"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://cryptoschool.store/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cryptoschool.store/"/>
+  </url>
+  <url>
+    <loc>https://cryptoschool.store/?lang=tr</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cryptoschool.store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cryptoschool.store/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://cryptoschool.store/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://cryptoschool.store/?lang=kk"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://cryptoschool.store/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cryptoschool.store/"/>
+  </url>
+</urlset>

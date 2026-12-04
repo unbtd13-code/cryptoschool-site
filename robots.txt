@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /stats/
+
+Host: https://cryptoschool.store
+Sitemap: https://cryptoschool.store/sitemap.xml
