@@ -1,10 +1,10 @@
-/* Собственная аналитика CRYPTO SCHOOL: без сторонних сервисов и без куки. Данные идут на /stats/collect.php, смотреть их — на /stats/ (по паролю).
+/* Собственная аналитика CRYPTO SCHOOL: без сторонних сервисов и без куки. Данные идут в бота школы на Fly (https://cryptoschool-oxapay-bot.fly.dev/stats/collect.php), смотреть их — там же, /stats/ (по паролю; cryptoschool.store/stats/ перенаправляет туда).
    Что собираем: открытие страницы, источник и UTM, устройство, язык, время на сайте (только пока вкладка открыта и есть движение), глубину прокрутки,
    до каких блоков дошёл, клики по ссылкам и кнопкам, сделки, которые открыли. IP не сохраняем (только дневной хеш), личных данных нет.
    Не считать себя: откройте сайт один раз со ссылкой ?notrack=1 (вернуть учёт — ?notrack=0). Браузеры с «Do Not Track» не учитываются. */
 (function () {
   try {
-    var URL_ = "/stats/collect.php", ls = window.localStorage, q = location.search;
+    var URL_ = "https://cryptoschool-oxapay-bot.fly.dev/stats/collect.php", ls = window.localStorage, q = location.search;
     if (/[?&]notrack=1/.test(q)) ls.setItem("cs_notrack", "1");
     if (/[?&]notrack=0/.test(q)) ls.removeItem("cs_notrack");
     if (ls.getItem("cs_notrack") || navigator.doNotTrack === "1" || navigator.webdriver) return;
