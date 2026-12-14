@@ -190,10 +190,15 @@ p{text-wrap:pretty}
 .hero__note{display:flex;align-items:center;gap:10px;margin:22px 0 0;color:var(--muted);font-size:15px;text-shadow:0 1px 14px rgba(6,7,11,.95)}
 .hero__notes{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px}
 .hero__notes .hero__note{margin:0}
-.hero__follow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.hero__follow .btn{min-height:44px;padding:0 20px;background:rgba(255,255,255,.03)}
-.hero__follow .btn--icon{width:44px}
-.hero__follow .btn svg{width:18px;height:18px}
+.hero__copy .hero__cta,.hero__follow,.hero__copy .hero__notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:600px}
+.hero__follow{margin-top:12px}
+.hero__copy .hero__cta .btn,.hero__follow .btn{width:100%;min-height:60px;padding:0 16px}
+.hero__copy .hero__notes .hero__note{justify-content:center;font-size:14px}
+.btn--partner{color:var(--violet-hi);border-color:rgba(179,164,255,.6);background:rgba(123,97,255,.14);box-shadow:0 12px 30px -14px rgba(123,97,255,.7)}
+.btn--partner:hover{border-color:var(--violet-hi);background:rgba(123,97,255,.22)}
+.btn--partner__text{display:flex;flex-direction:column;gap:4px;text-align:left}
+.btn--partner__text b{font:700 15px/1.1 var(--font-body)}
+.btn--partner__text small{font:500 11px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:clamp(36px,6vh,64px);background:var(--line);border:1px solid var(--line);border-radius:var(--radius-m);overflow:hidden}
 .stat{padding:20px 22px;background:rgba(8,9,15,.8)}
 .stat__num{margin:0;font:800 clamp(1.6rem,2.6vw,2.4rem)/1 var(--font-display);font-variant-numeric:tabular-nums}
@@ -278,6 +283,21 @@ p{text-wrap:pretty}
 .vbox__play svg{width:40%;height:40%;margin-left:6%}
 .vbox__poster:hover .vbox__play{transform:scale(1.08)}
 .video-sec__alt{margin:16px 0 0;text-align:center}
+
+/* ---------- партнёрская программа: видео и условия ---------- */
+#partners{scroll-margin-top:96px}
+.partners{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"head video" "terms video";column-gap:clamp(32px,4vw,56px);row-gap:28px}
+.partners__head{grid-area:head;align-self:end}
+.partners__head .h2{font-size:clamp(1.6rem,2.9vw,2.5rem)}
+.partners__video{grid-area:video;align-self:center}
+.partners__terms{grid-area:terms;align-self:start}
+.partners__list{margin:0 0 26px;padding:0;list-style:none}
+.partners__list li{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.partners__list li:last-child{border-bottom:1px solid var(--line)}
+.partners__list b{font:700 19px/1.15 var(--font-display);color:var(--gold-hi)}
+.partners__list span{color:var(--muted);font-size:15px}
+.partners__terms .fine{margin-top:16px}
+@media (max-width:900px){.partners{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "video" "terms"}}
 
 /* ---------- проекты команды: продолжение «Отбора в команду» (IDO, ICO, стартапы) ---------- */
 .projects-sec{padding-top:clamp(8px,2vh,24px)}
@@ -825,6 +845,10 @@ html[lang="ru"] .ig-note::after{content:"*"}
             <a class="btn btn--gold btn--lg" data-link="contact" href="#pricing"><span data-i18n="hero.cta_buy">Купить курс — $<span data-text="price">159</span></span></a>
             <a class="btn btn--lg btn--pts" href="#pts" data-hide-lang="en,tr,kk,uk"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>Закрытый канал PTS</span><span class="btn--pts__go" aria-hidden="true">→</span></a>
           </div>
+          <div class="hero__follow" data-intro>
+            <a class="btn btn--lg btn--tg" data-link="channel" href="#cta"><svg aria-hidden="true"><use href="#i-tg"/></svg><span data-i18n="hero.cta_channel">Telegram-канал</span></a>
+            <a class="btn btn--lg btn--partner" href="#partners" data-hide-lang="en,tr,kk,uk"><svg aria-hidden="true"><use href="#i-growth"/></svg><span class="btn--partner__text"><b>Партнёрская программа</b><small>для заработка</small></span></a>
+          </div>
           <!-- Отбор в команду — главный мотив, поэтому он на первом экране -->
           <a class="team-hook" href="#team" data-intro data-hide-lang="en,tr">
             <span class="team-hook__icon" aria-hidden="true"><svg><use href="#i-crown"/></svg></span>
@@ -835,10 +859,6 @@ html[lang="ru"] .ig-note::after{content:"*"}
             <p class="hero__note" data-show="freeLesson"><span class="chip chip--gold">$0</span><a class="link-arrow" data-link="free" href="#cta" data-i18n="hero.free_note">Первый урок — бесплатно в боте →</a></p>
             <p class="hero__note"><span class="chip chip--bull">+$<span data-text="bonus">20</span></span><span data-i18n="hero.friend_note">за каждого друга</span></p>
             <p class="hero__note hero__invite" id="inviteNote" hidden><span class="chip chip--bull">−$<span data-text="discount">10</span></span><span data-i18n="hero.invite_note">Вас пригласил друг — скидка применится при покупке через бота</span></p>
-          </div>
-          <div class="hero__follow" data-intro>
-            <a class="btn btn--sm" data-link="channel" href="#cta"><svg><use href="#i-tg"/></svg><span data-i18n="hero.cta_channel">Telegram-канал</span></a>
-            <a class="btn btn--sm btn--icon" data-link="instagram" href="https://www.instagram.com/cryptoschool.trading" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
           </div>
         </div>
         <div class="hero__stage" aria-hidden="true">
@@ -874,7 +894,7 @@ html[lang="ru"] .ig-note::after{content:"*"}
           <p class="kicker">Видео · 1,5 минуты</p>
           <h2 class="h2">Как вообще работает <span class="gold-text">криптотрейдинг?</span></h2>
         </header>
-        <div class="vbox" id="vbox" data-video="Q9QmuWkiWyk">
+        <div class="vbox" data-video="Q9QmuWkiWyk" data-title="Как вообще работает криптотрейдинг?">
           <a class="vbox__poster" href="https://www.youtube.com/watch?v=Q9QmuWkiWyk" target="_blank" rel="noopener" data-link="video" aria-label="Смотреть видео «Как вообще работает криптотрейдинг?»">
             <img src="video-poster.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
             <span class="vbox__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
@@ -1232,6 +1252,32 @@ html[lang="ru"] .ig-note::after{content:"*"}
             <li><b class="fill">__</b><span data-i18n="author.fact2">учеников прошли обучение</span></li>
             <li><b class="fill">__</b><span data-i18n="author.fact3">подписчиков в Telegram</span></li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ПАРТНЁРСКАЯ ПРОГРАММА ============ -->
+    <section class="section partners-sec" id="partners" data-scene="projects" data-hide-lang="en,tr,kk,uk">
+      <div class="wrap partners">
+        <header class="partners__head">
+          <p class="kicker kicker--bull">Видео · 1,5 минуты</p>
+          <h2 class="h2">Партнёрская программа <span class="gold-text">для заработка</span></h2>
+          <p class="sub">Есть канал, чат или своя аудитория? Делитесь личной ссылкой и получайте вознаграждение за каждую оплату курса.</p>
+        </header>
+        <div class="vbox partners__video" data-video="fWHJ5t3FWjA" data-title="Партнёрская программа для заработка">
+          <a class="vbox__poster" href="https://www.youtube.com/watch?v=fWHJ5t3FWjA" target="_blank" rel="noopener" data-link="video-partners" aria-label="Смотреть видео «Партнёрская программа для заработка»">
+            <img src="video-partner-poster.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+            <span class="vbox__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          </a>
+        </div>
+        <div class="partners__terms">
+          <ul class="partners__list">
+            <li><b>$40</b><span>за каждую оплату по вашей ссылке или промокоду</span></li>
+            <li><b>2 кода</b><span>личные промокоды −10% и −15% для вашей аудитории</span></li>
+            <li><b>от $20</b><span>выплата в USDT по запросу, после 14 дней удержания</span></li>
+          </ul>
+          <p><a class="btn btn--gold btn--lg" href="https://t.me/cripto_univers_partners_bot" target="_blank" rel="noopener" data-link="partners-bot">Стать партнёром →</a></p>
+          <p class="fine">Доход зависит от числа оплат и не гарантирован. Заявку подтверждает школа. Оплата засчитывается, если прошла в течение 30 дней после перехода по ссылке.</p>
         </div>
       </div>
     </section>
@@ -2853,23 +2899,21 @@ function start() {
 <script>
 /* Видео: по нажатию на обложку вставляем плеер YouTube. До нажатия к YouTube не уходит ни одного запроса;
    без скриптов обложка остаётся обычной ссылкой на ролик. */
-(function () {
-  var box = document.getElementById("vbox");
-  if (!box) return;
+[].forEach.call(document.querySelectorAll(".vbox"), function (box) {
   box.addEventListener("click", function (e) {
     var poster = e.target.closest(".vbox__poster");
     if (!poster || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     var f = document.createElement("iframe");
     f.src = "https://www.youtube-nocookie.com/embed/" + box.getAttribute("data-video") + "?autoplay=1&rel=0&playsinline=1";
-    f.title = "Как вообще работает криптотрейдинг?";
+    f.title = box.getAttribute("data-title");
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     f.referrerPolicy = "strict-origin-when-cross-origin";
     // ждём, пока клик увидит учёт посещаемости (он слушает document), и только потом убираем обложку
     setTimeout(function () { box.replaceChildren(f); f.focus(); }, 0);
   });
-})();
+});
 </script>
 <script src="/a.js?v=2" defer></script>
 </body>
