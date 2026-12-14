@@ -124,6 +124,10 @@ p{text-wrap:pretty}
 .btn:hover{transform:translateY(-2px);border-color:rgba(255,227,161,.5)}
 .btn svg{width:20px;height:20px;flex:none}
 .btn--gold{color:#1d1200;border-color:rgba(255,227,161,.85);background:linear-gradient(180deg,#ffe08a 0%,#f5b83d 55%,#d98f1e 100%);box-shadow:0 12px 32px -10px rgba(245,184,61,.65),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(120,70,0,.35)}
+.btn--pts{color:var(--bull);border-color:rgba(46,230,166,.55);background:rgba(46,230,166,.08);box-shadow:0 12px 30px -14px rgba(46,230,166,.55)}
+.btn--pts:hover{border-color:var(--bull);background:rgba(46,230,166,.14)}
+.btn--pts__go{font-weight:700}
+#pts{scroll-margin-top:96px}
 .btn--gold:hover{box-shadow:0 18px 44px -10px rgba(245,184,61,.8),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(120,70,0,.35)}
 .btn--gold::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;z-index:-1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sheen 4.5s ease-in-out infinite}
 .btn--lg{min-height:58px;padding:0 30px;font-size:16px}
@@ -804,6 +808,7 @@ html[lang="ru"] .ig-note::after{content:"*"}
           <p class="lead" data-intro data-i18n="hero.lead"><b>За месяц</b> — от нуля до своей торговой стратегии: 10 видеоуроков и домашнее задание после каждого с проверкой в Telegram.</p>
           <div class="hero__cta" data-intro>
             <a class="btn btn--gold btn--lg" data-link="contact" href="#pricing"><span data-i18n="hero.cta_buy">Купить курс — $<span data-text="price">159</span></span></a>
+            <a class="btn btn--lg btn--pts" href="#pts" data-hide-lang="en,tr,kk,uk"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>Закрытый канал PTS</span><span class="btn--pts__go" aria-hidden="true">→</span></a>
           </div>
           <!-- Отбор в команду — главный мотив, поэтому он на первом экране -->
           <a class="team-hook" href="#team" data-intro data-hide-lang="en,tr">
@@ -846,6 +851,45 @@ html[lang="ru"] .ig-note::after{content:"*"}
         <span class="band__item" data-i18n="band.features">Авторский курс на 1 месяц<i class="spark"></i>10 видеоуроков<i class="spark"></i>ДЗ после каждого урока<i class="spark"></i>Проверка в Telegram<i class="spark"></i>Отбор в команду<i class="spark"></i>Старт с $100<i class="spark"></i>$20 за друга<i class="spark"></i>Курс на 1 месяц<i class="spark"></i>10 видеоуроков<i class="spark"></i>ДЗ после каждого урока<i class="spark"></i>Проверка в Telegram<i class="spark"></i>Отбор в команду<i class="spark"></i>Старт с $100<i class="spark"></i>$20 за друга<i class="spark"></i></span>
       </div></div></div>
     </div>
+
+    <!-- ============ PTS — ПЛАТНЫЙ КАНАЛ ============ -->
+    <section class="section projects-sec" id="pts" data-scene="projects" data-hide-lang="en,tr,kk,uk">
+      <div class="wrap">
+        <div class="projects">
+          <div>
+            <p class="kicker kicker--bull">Для тех, кто уже торгует</p>
+            <h2 class="h2">Закрытый канал <span class="gold-text">(PTS) PREMIUM TRADING SIGNALS</span></h2>
+            <p class="sub">Сделки стратегии школы в реальном времени: вход, стоп и две цели, сопровождение до закрытия и <b>итог по каждой сделке, включая убыточные</b>. Мы продаём наблюдение и сопровождение, а не обещание дохода.</p>
+            <ol class="ppath">
+              <li><span><i>01</i>Открыть бота</span></li>
+              <li><span><i>02</i>Правила и риски</span></li>
+              <li><span><i>03</i>Выбрать тариф</span></li>
+              <li><span><i>04</i>Доступ в канал</span></li>
+            </ol>
+            <p style="margin-top:28px"><a class="btn btn--gold btn--lg" href="https://t.me/pts_premium_signals_bot?start=site" target="_blank" rel="noopener">Перейти в бота PTS →</a></p>
+          </div>
+          <div class="pcard" data-tilt>
+            <div class="pcard__inner">
+              <div class="pcard__head"><span>PTS · ТАРИФЫ</span><span class="pcard__status"><i></i>оплата в боте</span></div>
+              <ul class="pcard__rows">
+                <li class="pcard__row"><span class="pcard__tag">$20</span><div><b>Неделя</b><span>чтобы посмотреть, как устроен канал</span></div></li>
+                <li class="pcard__row"><span class="pcard__tag">$69</span><div><b>Месяц</b><span>основной тариф</span></div></li>
+                <li class="pcard__row"><span class="pcard__tag">$200</span><div><b>3 месяца</b><span>одна оплата на квартал</span></div></li>
+                <li class="pcard__row"><span class="pcard__tag">$380</span><div><b>6 месяцев</b><span>одна оплата на полгода</span></div></li>
+              </ul>
+              <div class="pcard__foot"><span>Как попасть</span><strong class="gold-text">Только через бота:<br>правила → тариф → доступ</strong></div>
+            </div>
+            <span class="pass__stamp" aria-hidden="true">Закрытый<br>канал</span>
+          </div>
+        </div>
+        <ul class="perks">
+          <li class="perk" data-tilt-in><span class="perk__icon" aria-hidden="true"><svg><use href="#i-search"/></svg></span><h3>Уровни сразу</h3><p>Пара, направление, вход, стоп и цели приходят сразу после закрытия 4-часовой свечи.</p></li>
+          <li class="perk" data-tilt-in><span class="perk__icon" aria-hidden="true"><svg><use href="#i-scales"/></svg></span><h3>Сопровождение</h3><p>Обновления ответом на то же сообщение: цель достигнута, стоп перенесён, сделка закрыта.</p></li>
+          <li class="perk" data-tilt-in><span class="perk__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><h3>Итог без отбора</h3><p>Результат в R и в деньгах демо-счёта школы по каждой закрытой сделке, включая убыточные.</p></li>
+        </ul>
+        <p class="fine">Торговля фьючерсами связана с высоким риском потери средств, в том числе всего депозита. Канал — наблюдение за сделками стратегии на демо-счёте школы, а не индивидуальная инвестиционная рекомендация. Прошлые результаты не гарантируют будущих. Решения и риск каждый принимает сам.</p>
+      </div>
+    </section>
 
     <!-- ============ ПРОБЛЕМА ============ -->
     <section class="section" id="problem" data-scene="problem">
@@ -1233,45 +1277,6 @@ html[lang="ru"] .ig-note::after{content:"*"}
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ PTS — ПЛАТНЫЙ КАНАЛ ============ -->
-    <section class="section projects-sec" id="pts" data-scene="projects" data-hide-lang="en,tr,kk,uk">
-      <div class="wrap">
-        <div class="projects">
-          <div>
-            <p class="kicker kicker--bull">Для тех, кто уже торгует</p>
-            <h2 class="h2">Закрытый канал <span class="gold-text">(PTS) PREMIUM TRADING SIGNALS</span></h2>
-            <p class="sub">Сделки стратегии школы в реальном времени: вход, стоп и две цели, сопровождение до закрытия и <b>итог по каждой сделке, включая убыточные</b>. Мы продаём наблюдение и сопровождение, а не обещание дохода.</p>
-            <ol class="ppath">
-              <li><span><i>01</i>Открыть бота</span></li>
-              <li><span><i>02</i>Правила и риски</span></li>
-              <li><span><i>03</i>Выбрать тариф</span></li>
-              <li><span><i>04</i>Доступ в канал</span></li>
-            </ol>
-            <p style="margin-top:28px"><a class="btn btn--gold btn--lg" href="https://t.me/pts_premium_signals_bot?start=site" target="_blank" rel="noopener">Перейти в бота PTS →</a></p>
-          </div>
-          <div class="pcard" data-tilt>
-            <div class="pcard__inner">
-              <div class="pcard__head"><span>PTS · ТАРИФЫ</span><span class="pcard__status"><i></i>оплата в боте</span></div>
-              <ul class="pcard__rows">
-                <li class="pcard__row"><span class="pcard__tag">$20</span><div><b>Неделя</b><span>чтобы посмотреть, как устроен канал</span></div></li>
-                <li class="pcard__row"><span class="pcard__tag">$69</span><div><b>Месяц</b><span>основной тариф</span></div></li>
-                <li class="pcard__row"><span class="pcard__tag">$200</span><div><b>3 месяца</b><span>одна оплата на квартал</span></div></li>
-                <li class="pcard__row"><span class="pcard__tag">$380</span><div><b>6 месяцев</b><span>одна оплата на полгода</span></div></li>
-              </ul>
-              <div class="pcard__foot"><span>Как попасть</span><strong class="gold-text">Только через бота:<br>правила → тариф → доступ</strong></div>
-            </div>
-            <span class="pass__stamp" aria-hidden="true">Закрытый<br>канал</span>
-          </div>
-        </div>
-        <ul class="perks">
-          <li class="perk" data-tilt-in><span class="perk__icon" aria-hidden="true"><svg><use href="#i-search"/></svg></span><h3>Уровни сразу</h3><p>Пара, направление, вход, стоп и цели приходят сразу после закрытия 4-часовой свечи.</p></li>
-          <li class="perk" data-tilt-in><span class="perk__icon" aria-hidden="true"><svg><use href="#i-scales"/></svg></span><h3>Сопровождение</h3><p>Обновления ответом на то же сообщение: цель достигнута, стоп перенесён, сделка закрыта.</p></li>
-          <li class="perk" data-tilt-in><span class="perk__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><h3>Итог без отбора</h3><p>Результат в R и в деньгах демо-счёта школы по каждой закрытой сделке, включая убыточные.</p></li>
-        </ul>
-        <p class="fine">Торговля фьючерсами связана с высоким риском потери средств, в том числе всего депозита. Канал — наблюдение за сделками стратегии на демо-счёте школы, а не индивидуальная инвестиционная рекомендация. Прошлые результаты не гарантируют будущих. Решения и риск каждый принимает сам.</p>
       </div>
     </section>
 
