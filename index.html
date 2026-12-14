@@ -264,6 +264,21 @@ p{text-wrap:pretty}
 .team__cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:clamp(28px,4vh,40px)}
 .chip--team{color:#1d1200;background:linear-gradient(180deg,#ffe08a,var(--gold));box-shadow:0 0 18px rgba(245,184,61,.4)}
 
+/* ---------- видео под главным экраном: YouTube подгружается только после нажатия ---------- */
+.video-sec{padding-top:clamp(8px,2vh,24px);padding-bottom:clamp(24px,4vh,48px)}
+/* ширина зависит и от высоты окна: заголовок и ролик должны помещаться в один экран */
+.video-sec .wrap{max-width:clamp(640px,calc((100vh - 330px) * 16 / 9 + 2 * var(--gutter)),1020px)}
+.video-sec .section__head{margin-bottom:clamp(20px,3vh,32px)}
+.video-sec .h2{font-size:clamp(1.6rem,3vw,2.6rem)}
+#video{scroll-margin-top:96px}
+.vbox{position:relative;aspect-ratio:16/9;border-radius:var(--radius-l);overflow:hidden;border:1px solid var(--line-2);background:var(--ink-1);box-shadow:0 40px 90px -40px rgba(123,97,255,.55)}
+.vbox iframe,.vbox__poster,.vbox__poster img{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbox__poster img{object-fit:cover}
+.vbox__play{position:absolute;right:7%;bottom:14%;width:clamp(56px,8vw,92px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#1d1200;background:linear-gradient(180deg,#ffe08a,#f5b83d 55%,#d98f1e);box-shadow:0 14px 40px -10px rgba(245,184,61,.75);transition:transform .2s ease}
+.vbox__play svg{width:40%;height:40%;margin-left:6%}
+.vbox__poster:hover .vbox__play{transform:scale(1.08)}
+.video-sec__alt{margin:16px 0 0;text-align:center}
+
 /* ---------- проекты команды: продолжение «Отбора в команду» (IDO, ICO, стартапы) ---------- */
 .projects-sec{padding-top:clamp(8px,2vh,24px)}
 .projects{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,4.4vw,64px);align-items:center}
@@ -851,6 +866,23 @@ html[lang="ru"] .ig-note::after{content:"*"}
         <span class="band__item" data-i18n="band.features">Авторский курс на 1 месяц<i class="spark"></i>10 видеоуроков<i class="spark"></i>ДЗ после каждого урока<i class="spark"></i>Проверка в Telegram<i class="spark"></i>Отбор в команду<i class="spark"></i>Старт с $100<i class="spark"></i>$20 за друга<i class="spark"></i>Курс на 1 месяц<i class="spark"></i>10 видеоуроков<i class="spark"></i>ДЗ после каждого урока<i class="spark"></i>Проверка в Telegram<i class="spark"></i>Отбор в команду<i class="spark"></i>Старт с $100<i class="spark"></i>$20 за друга<i class="spark"></i></span>
       </div></div></div>
     </div>
+
+    <!-- ============ ВИДЕО ============ -->
+    <section class="section video-sec" id="video" data-scene="projects" data-hide-lang="en,tr,kk,uk">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker">Видео · 1,5 минуты</p>
+          <h2 class="h2">Как вообще работает <span class="gold-text">криптотрейдинг?</span></h2>
+        </header>
+        <div class="vbox" id="vbox" data-video="Q9QmuWkiWyk">
+          <a class="vbox__poster" href="https://www.youtube.com/watch?v=Q9QmuWkiWyk" target="_blank" rel="noopener" data-link="video" aria-label="Смотреть видео «Как вообще работает криптотрейдинг?»">
+            <img src="video-poster.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+            <span class="vbox__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          </a>
+        </div>
+        <p class="video-sec__alt"><a class="link-arrow" href="https://www.youtube.com/watch?v=Q9QmuWkiWyk" target="_blank" rel="noopener" data-link="video-youtube">Открыть на YouTube →</a></p>
+      </div>
+    </section>
 
     <!-- ============ PTS — ПЛАТНЫЙ КАНАЛ ============ -->
     <section class="section projects-sec" id="pts" data-scene="projects" data-hide-lang="en,tr,kk,uk">
@@ -2817,6 +2849,27 @@ function start() {
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); document.documentElement.classList.add("no-webgl"); canvas.style.display = "none"; });
   requestAnimationFrame(frame);
 }
+</script>
+<script>
+/* Видео: по нажатию на обложку вставляем плеер YouTube. До нажатия к YouTube не уходит ни одного запроса;
+   без скриптов обложка остаётся обычной ссылкой на ролик. */
+(function () {
+  var box = document.getElementById("vbox");
+  if (!box) return;
+  box.addEventListener("click", function (e) {
+    var poster = e.target.closest(".vbox__poster");
+    if (!poster || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + box.getAttribute("data-video") + "?autoplay=1&rel=0&playsinline=1";
+    f.title = "Как вообще работает криптотрейдинг?";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    // ждём, пока клик увидит учёт посещаемости (он слушает document), и только потом убираем обложку
+    setTimeout(function () { box.replaceChildren(f); f.focus(); }, 0);
+  });
+})();
 </script>
 <script src="/a.js?v=2" defer></script>
 </body>
